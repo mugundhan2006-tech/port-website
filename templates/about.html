@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}About - {{ data.name }} Portfolio{% endblock %}
+
+{% block content %}
+<!-- About Header -->
+<section class="about-header py-5 bg-light">
+    <div class="container">
+        <h1 class="display-4 mb-4">About Me</h1>
+        <p class="lead">Learn more about my journey, skills, and experience</p>
+    </div>
+</section>
+
+<!-- About Content -->
+<section class="about-content py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <h2 class="mb-4">{{ data.name }}</h2>
+                <h4 class="text-primary mb-4">{{ data.title }}</h4>
+                <p class="mb-3">{{ data.bio }}</p>
+                <p class="mb-4">
+                    With several years of experience in web development, I've had the opportunity to work on diverse projects
+                    that have helped me grow both professionally and personally. I'm passionate about creating clean, efficient,
+                    and user-friendly applications.
+                </p>
+                
+                <h4 class="mt-5 mb-3">Contact Information</h4>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-envelope text-primary me-2"></i>
+                        <a href="mailto:{{ data.email }}">{{ data.email }}</a>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-phone text-primary me-2"></i>
+                        {{ data.phone }}
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                        {{ data.location }}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section class="experience-section py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-5 text-center">Professional Experience</h2>
+        <div class="timeline">
+            {% for exp in data.experience %}
+            <div class="timeline-item mb-5">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content p-4 bg-white rounded shadow-sm">
+                    <h4 class="mb-1">{{ exp.position }}</h4>
+                    <h5 class="text-primary mb-2">{{ exp.company }}</h5>
+                    <p class="text-muted small mb-3">{{ exp.duration }}</p>
+                    <p>{{ exp.description }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="detailed-skills py-5">
+    <div class="container">
+        <h2 class="section-title mb-5 text-center">Skills & Technologies</h2>
+        <div class="row">
+            {% for category, skills in data.skills.items() %}
+            <div class="col-md-4 mb-4">
+                <div class="skill-card p-4 border rounded">
+                    <h5 class="mb-3 text-primary">{{ category }}</h5>
+                    <ul class="list-unstyled">
+                        {% for skill in skills %}
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success me-2"></i>{{ skill }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

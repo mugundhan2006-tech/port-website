@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - {{ data.name }} Portfolio{% endblock %}
+
+{% block content %}
+<section class="error-page py-5">
+    <div class="container text-center">
+        <div class="error-code mb-4">
+            <h1 class="display-1 fw-bold">500</h1>
+        </div>
+        <h2 class="mb-3">Server Error</h2>
+        <p class="lead mb-4">Something went wrong on our end. We're working to fix it!</p>
+        <a href="/" class="btn btn-primary btn-lg">Back to Home</a>
+    </div>
+</section>
+{% endblock %}

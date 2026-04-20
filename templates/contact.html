@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - {{ data.name }} Portfolio{% endblock %}
+
+{% block content %}
+<!-- Contact Header -->
+<section class="contact-header py-5 bg-light">
+    <div class="container">
+        <h1 class="display-4 mb-4">Get In Touch</h1>
+        <p class="lead">Have a question or want to work together? I'd love to hear from you!</p>
+    </div>
+</section>
+
+<!-- Contact Content -->
+<section class="contact-content py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Contact Form -->
+            <div class="col-lg-6">
+                <h3 class="mb-4">Send me a Message</h3>
+                <form id="contactForm" class="contact-form">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                        <div class="form-text error-message" id="nameError"></div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Your Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <div class="form-text error-message" id="emailError"></div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" class="form-control" id="subject" name="subject" required>
+                        <div class="form-text error-message" id="subjectError"></div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                        <div class="form-text error-message" id="messageError"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-100" id="submitBtn">
+                        <span id="submitText">Send Message</span>
+                        <span id="submitSpinner" class="spinner-border spinner-border-sm ms-2" style="display: none;" role="status" aria-hidden="true"></span>
+                    </button>
+                    
+                    <div id="formMessage" class="alert mt-3" style="display: none;"></div>
+                </form>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="col-lg-6">
+                <h3 class="mb-4">Contact Information</h3>
+                
+                <div class="contact-info-item mb-4">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-envelope text-primary me-3 mt-1"></i>
+                        <div>
+                            <h5 class="mb-1">Email</h5>
+                            <a href="mailto:{{ data.email }}">{{ data.email }}</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info-item mb-4">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-phone text-primary me-3 mt-1"></i>
+                        <div>
+                            <h5 class="mb-1">Phone</h5>
+                            <p>{{ data.phone }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info-item mb-4">
+                    <div class="d-flex align-items-start">
+                        <i class="fas fa-map-marker-alt text-primary me-3 mt-1"></i>
+                        <div>
+                            <h5 class="mb-1">Location</h5>
+                            <p>{{ data.location }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-5 pt-5">
+                    <h5 class="mb-4">Follow Me</h5>
+                    <div class="social-links-large">
+                        <a href="{{ data.social_links.github }}" target="_blank" class="social-link me-3">
+                            <i class="fab fa-github fa-2x"></i>
+                        </a>
+                        <a href="{{ data.social_links.linkedin }}" target="_blank" class="social-link me-3">
+                            <i class="fab fa-linkedin fa-2x"></i>
+                        </a>
+                        <a href="{{ data.social_links.twitter }}" target="_blank" class="social-link">
+                            <i class="fab fa-twitter fa-2x"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+    };
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const submitText = document.getElementById('submitText');
+    const submitSpinner = document.getElementById('submitSpinner');
+    const formMessage = document.getElementById('formMessage');
+    
+    // Disable button and show spinner
+    submitBtn.disabled = true;
+    submitText.style.display = 'none';
+    submitSpinner.style.display = 'inline-block';
+    
+    try {
+        const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            formMessage.className = 'alert alert-success mt-3';
+            formMessage.textContent = result.message;
+            formMessage.style.display = 'block';
+            document.getElementById('contactForm').reset();
+        } else {
+            formMessage.className = 'alert alert-danger mt-3';
+            formMessage.textContent = result.error || 'An error occurred. Please try again.';
+            formMessage.style.display = 'block';
+        }
+    } catch (error) {
+        formMessage.className = 'alert alert-danger mt-3';
+        formMessage.textContent = 'An error occurred. Please try again later.';
+        formMessage.style.display = 'block';
+        console.error('Error:', error);
+    } finally {
+        // Re-enable button and hide spinner
+        submitBtn.disabled = false;
+        submitText.style.display = 'inline';
+        submitSpinner.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}

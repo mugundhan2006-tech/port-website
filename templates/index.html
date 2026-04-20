@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Home - {{ data.name }} Portfolio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container h-100 d-flex align-items-center">
+        <div class="row w-100">
+            <div class="col-lg-6 d-flex flex-column justify-content-center">
+                <h1 class="display-4 fw-bold mb-3">Hi, I'm {{ data.name }}</h1>
+                <h2 class="lead text-primary mb-4">{{ data.title }}</h2>
+                <p class="fs-5 mb-4">{{ data.bio }}</p>
+                <div class="btn-group" role="group">
+                    <a href="/projects" class="btn btn-primary btn-lg me-2">View My Work</a>
+                    <a href="/contact" class="btn btn-outline-primary btn-lg">Get In Touch</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-image">
+                    <div class="avatar-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="featured-projects py-5">
+    <div class="container">
+        <h2 class="section-title mb-5 text-center">Featured Projects</h2>
+        <div class="row g-4">
+            {% for project in data.projects[:3] %}
+            <div class="col-md-6 col-lg-4">
+                <div class="project-card">
+                    <div class="project-image-placeholder">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="project-content p-4">
+                        <h5 class="card-title">{{ project.title }}</h5>
+                        <p class="card-text text-muted">{{ project.description }}</p>
+                        <div class="tech-stack mb-3">
+                            {% for tech in project.technologies %}
+                            <span class="badge bg-primary">{{ tech }}</span>
+                            {% endfor %}
+                        </div>
+                        <a href="{{ project.link }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            View Project <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="/projects" class="btn btn-lg btn-primary">View All Projects</a>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section class="skills-section py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-5 text-center">Skills & Expertise</h2>
+        <div class="row">
+            {% for category, skills in data.skills.items() %}
+            <div class="col-md-4 mb-4">
+                <div class="skill-category">
+                    <h4 class="mb-3">{{ category }}</h4>
+                    <div class="skill-list">
+                        {% for skill in skills %}
+                        <span class="skill-tag">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Work Together?</h2>
+        <p class="fs-5 mb-4">Let's create something amazing. Feel free to reach out!</p>
+        <a href="/contact" class="btn btn-primary btn-lg">Start a Conversation</a>
+    </div>
+</section>
+
+{% endblock %}
